@@ -19,6 +19,7 @@
     "@ai-sdk/anthropic": "^1.0.0",
     "@ai-sdk/openai": "^1.0.0",
     "@ai-sdk/openai-compatible": "^0.1.0",
+    "@ai-sdk/react": "^1.0.0",
     "@libsql/client": "^0.14.0",
     "@openrouter/ai-sdk-provider": "^0.4.0",
     "@react-router/node": "^7.1.1",
@@ -31,12 +32,15 @@
     "lucide-react": "^0.460.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-markdown": "^9.0.1",
     "react-router": "^7.1.1",
+    "remark-gfm": "^4.0.0",
     "tailwind-merge": "^2.5.4",
     "zod": "^3.23.0"
   },
   "devDependencies": {
     "@react-router/dev": "^7.1.1",
+    "@tailwindcss/typography": "^0.5.15",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.1",
