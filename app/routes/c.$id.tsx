@@ -34,7 +34,6 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     conversationId: id,
     initialMessages: messages.map(dbMessageToUIMessage),
     initialModel: existing?.model ?? DEFAULT_MODEL_ID,
-    user: { id: session.user.id, email: session.user.email },
   };
 }
 
@@ -45,7 +44,6 @@ export default function ChatRoute({ loaderData }: Route.ComponentProps) {
       conversationId={loaderData.conversationId}
       initialMessages={loaderData.initialMessages}
       initialModel={loaderData.initialModel}
-      user={loaderData.user}
     />
   );
 }

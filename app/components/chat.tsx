@@ -1,7 +1,6 @@
 import { useChat, type Message as UIMessage } from "@ai-sdk/react";
-import { ArrowUp, Plus, Square, User } from "lucide-react";
+import { ArrowUp, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Form, Link, useNavigate } from "react-router";
 
 import { Markdown } from "./markdown";
 import { ModelPicker } from "./model-picker";
@@ -11,16 +10,13 @@ type Props = {
   conversationId: string;
   initialMessages: UIMessage[];
   initialModel: string;
-  user: { id: string; email: string };
 };
 
 export function Chat({
   conversationId,
   initialMessages,
   initialModel,
-  user,
 }: Props) {
-  const navigate = useNavigate();
   const [modelId, setModelId] = useState(initialModel);
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -50,36 +46,13 @@ export function Chat({
   }, [messages]);
 
   return (
-    <main className="flex h-screen flex-col bg-neutral-50 dark:bg-neutral-950">
-      <header className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => navigate("/c")}
-            className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 px-2.5 py-1.5 text-sm font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
-            aria-label="New chat"
-          >
-            <Plus className="h-4 w-4" />
-            New
-          </button>
-          <ModelPicker
-            value={modelId}
-            onChange={setModelId}
-            disabled={isLoading}
-          />
-        </div>
-        <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
-          <User className="h-4 w-4" />
-          <span className="hidden sm:inline">{user.email}</span>
-          <Form method="post" action="/logout" className="inline">
-            <button
-              type="submit"
-              className="text-sm underline-offset-4 hover:underline"
-            >
-              Log out
-            </button>
-          </Form>
-        </div>
+    <main className="flex h-full flex-col bg-white dark:bg-neutral-900">
+      <header className="flex items-center border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
+        <ModelPicker
+          value={modelId}
+          onChange={setModelId}
+          disabled={isLoading}
+        />
       </header>
 
       <div
@@ -107,7 +80,7 @@ export function Chat({
         </div>
       </div>
 
-      <div className="border-t border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="border-t border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
         <form
           onSubmit={handleSubmit}
           className="mx-auto max-w-3xl px-4 py-4"
