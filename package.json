@@ -16,9 +16,14 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^1.0.0",
+    "@ai-sdk/openai": "^1.0.0",
+    "@ai-sdk/openai-compatible": "^0.1.0",
     "@libsql/client": "^0.14.0",
+    "@openrouter/ai-sdk-provider": "^0.4.0",
     "@react-router/node": "^7.1.1",
     "@react-router/serve": "^7.1.1",
+    "ai": "^4.0.0",
     "better-auth": "^1.1.6",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
@@ -27,7 +32,8 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router": "^7.1.1",
-    "tailwind-merge": "^2.5.4"
+    "tailwind-merge": "^2.5.4",
+    "zod": "^3.23.0"
   },
   "devDependencies": {
     "@react-router/dev": "^7.1.1",
