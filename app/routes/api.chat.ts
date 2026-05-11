@@ -4,6 +4,7 @@ import { and, eq } from "drizzle-orm";
 import type { Route } from "./+types/api.chat";
 import { isKnownModel } from "~/lib/ai/models";
 import { getModel } from "~/lib/ai/providers.server";
+import { webSearch } from "~/lib/ai/tools/web-search.server";
 import { requireUser } from "~/lib/auth.server";
 import { db } from "~/lib/db";
 import { attachment, conversation, message } from "~/lib/db/schema";
@@ -95,9 +96,13 @@ export async function action({ request }: Route.ActionArgs) {
     })),
   }));
 
+  const tools = process.env.TAVILY_API_KEY ? { web_search: webSearch } : undefined;
+
   const result = streamText({
     model: getModel(modelId),
     messages: convertToCoreMessages(messagesForModel),
+    tools,
+    maxSteps: tools ? 5 : 1,
     onFinish: async ({ text, response }) => {
       const assistantId = response.messages[0]?.id ?? crypto.randomUUID();
       await db.insert(message).values({
