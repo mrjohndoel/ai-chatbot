@@ -8,10 +8,10 @@ node_modules
 # testing
 coverage
 
-# next.js
-.next/
-out/
-build
+# vite / react-router
+dist/
+.cache/
+*.tsbuildinfo
 
 # misc
 .DS_Store
@@ -28,9 +28,6 @@ yarn-error.log*
 .env.development.local
 .env.test.local
 .env.production.local
-
-# turbo
-.turbo
 
 .env
 .vercel
