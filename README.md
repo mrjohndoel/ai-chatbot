@@ -1,62 +1,114 @@
-<a href="https://chat.vercel.ai/">
-  <img alt="Next.js 14 and App Router-ready AI chatbot." src="app/(chat)/opengraph-image.png">
-  <h1 align="center">Chat SDK</h1>
-</a>
+# AI Chatbot
 
-<p align="center">
-    Chat SDK is a free, open-source template built with Next.js and the AI SDK that helps you quickly build powerful chatbot applications.
-</p>
-
-<p align="center">
-  <a href="https://chat-sdk.dev"><strong>Read Docs</strong></a> ·
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#model-providers"><strong>Model Providers</strong></a> ·
-  <a href="#deploy-your-own"><strong>Deploy Your Own</strong></a> ·
-  <a href="#running-locally"><strong>Running locally</strong></a>
-</p>
-<br/>
+A ChatGPT-style web chat application built on React Router v7. Multi-provider
+streaming chat with conversation history, image uploads, vision passthrough,
+and an optional web-search tool.
 
 ## Features
 
-- [Next.js](https://nextjs.org) App Router
-  - Advanced routing for seamless navigation and performance
-  - React Server Components (RSCs) and Server Actions for server-side rendering and increased performance
-- [AI SDK](https://sdk.vercel.ai/docs)
-  - Unified API for generating text, structured objects, and tool calls with LLMs
-  - Hooks for building dynamic chat and generative user interfaces
-  - Supports xAI (default), OpenAI, Fireworks, and other model providers
-- [shadcn/ui](https://ui.shadcn.com)
-  - Styling with [Tailwind CSS](https://tailwindcss.com)
-  - Component primitives from [Radix UI](https://radix-ui.com) for accessibility and flexibility
-- Data Persistence
-  - [Neon Serverless Postgres](https://vercel.com/marketplace/neon) for saving chat history and user data
-  - [Vercel Blob](https://vercel.com/storage/blob) for efficient file storage
-- [Auth.js](https://authjs.dev)
-  - Simple and secure authentication
+- **Streaming chat** with markdown rendering, code blocks, and a stop button
+- **Multi-provider** model registry: OpenAI, Anthropic, OpenRouter, and
+  OpenCode Zen (OpenAI-compatible)
+- **Email + password auth** via better-auth, with per-user conversation
+  ownership enforced at the API layer
+- **Conversation history sidebar** with optimistic inline rename and two-step
+  delete
+- **Image uploads** with vision passthrough to capable models; pluggable
+  storage (local filesystem in dev, Vercel Blob in production)
+- **Web search** via Tavily, exposed to the model as a tool
 
-## Model Providers
+## Stack
 
-This template ships with [xAI](https://x.ai) `grok-2-1212` as the default chat model. However, with the [AI SDK](https://sdk.vercel.ai/docs), you can switch LLM providers to [OpenAI](https://openai.com), [Anthropic](https://anthropic.com), [Cohere](https://cohere.com/), and [many more](https://sdk.vercel.ai/providers/ai-sdk-providers) with just a few lines of code.
+- [React Router v7](https://reactrouter.com) (framework mode) + Vite + React 19
+- TypeScript, Tailwind CSS, Radix-style icons via `lucide-react`
+- [Vercel AI SDK](https://sdk.vercel.ai) for streaming and tool calls
+- [Drizzle ORM](https://orm.drizzle.team) on Turso (libSQL); local SQLite for dev
+- [better-auth](https://better-auth.com) for session-based authentication
+- [Playwright](https://playwright.dev) for end-to-end tests
 
-## Deploy Your Own
-
-You can deploy your own version of the Next.js AI Chatbot to Vercel with one click:
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fai-chatbot&env=AUTH_SECRET&envDescription=Learn+more+about+how+to+get+the+API+Keys+for+the+application&envLink=https%3A%2F%2Fgithub.com%2Fvercel%2Fai-chatbot%2Fblob%2Fmain%2F.env.example&demo-title=AI+Chatbot&demo-description=An+Open-Source+AI+Chatbot+Template+Built+With+Next.js+and+the+AI+SDK+by+Vercel.&demo-url=https%3A%2F%2Fchat.vercel.ai&products=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22ai%22%2C%22productSlug%22%3A%22grok%22%2C%22integrationSlug%22%3A%22xai%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22integrationSlug%22%3A%22upstash%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D)
-
-## Running locally
-
-You will need to use the environment variables [defined in `.env.example`](.env.example) to run Next.js AI Chatbot. It's recommended you use [Vercel Environment Variables](https://vercel.com/docs/projects/environment-variables) for this, but a `.env` file is all that is necessary.
-
-> Note: You should not commit your `.env` file or it will expose secrets that will allow others to control access to your various AI and authentication provider accounts.
-
-1. Install Vercel CLI: `npm i -g vercel`
-2. Link local instance with Vercel and GitHub accounts (creates `.vercel` directory): `vercel link`
-3. Download your environment variables: `vercel env pull`
+## Quick start
 
 ```bash
 pnpm install
+cp .env.example .env
+# Edit .env to set BETTER_AUTH_SECRET (any 32+ char random string) and at
+# least one model provider API key (e.g. OPENAI_API_KEY).
+pnpm db:migrate
 pnpm dev
 ```
 
-Your app template should now be running on [localhost:3000](http://localhost:3000).
+Visit http://localhost:5173, sign up, and start chatting.
+
+## Environment variables
+
+| Variable                | Purpose                                                                                              |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `TURSO_DATABASE_URL`    | libSQL URL. `file:local.db` for local SQLite; `libsql://...` for Turso Cloud                         |
+| `TURSO_AUTH_TOKEN`      | Auth token when using Turso Cloud                                                                    |
+| `BETTER_AUTH_SECRET`    | Random 32+ char string (`openssl rand -base64 32`)                                                   |
+| `BETTER_AUTH_URL`       | Public origin of the deployment (e.g. `http://localhost:5173` in dev)                                |
+| `OPENAI_API_KEY`        | OpenAI models (`openai:gpt-4o`, `openai:gpt-4o-mini`, `openai:gpt-4.1`)                              |
+| `ANTHROPIC_API_KEY`     | Claude models (`anthropic:claude-opus-4-7`, `claude-sonnet-4-6`, `claude-haiku-4-5-20251001`)        |
+| `OPENROUTER_API_KEY`    | OpenRouter (Llama 3.3 70B, DeepSeek, etc.)                                                           |
+| `OPENCODE_ZEN_API_KEY`  | OpenCode Zen (OpenAI-compatible)                                                                     |
+| `OPENCODE_ZEN_BASE_URL` | Base URL for the Zen endpoint                                                                        |
+| `BLOB_READ_WRITE_TOKEN` | Optional. Set to use Vercel Blob for uploads; otherwise files go to `./uploads`                      |
+| `UPLOAD_DIR`            | Optional. Overrides the local upload directory                                                       |
+| `TAVILY_API_KEY`        | Optional. Enables the `web_search` tool                                                              |
+
+A provider's key is required only when a user selects a model from that
+provider; missing keys throw a clear error at request time.
+
+## Scripts
+
+| Script              | What it does                                  |
+| ------------------- | --------------------------------------------- |
+| `pnpm dev`          | Vite dev server with HMR                      |
+| `pnpm build`        | Production build (client + SSR bundles)       |
+| `pnpm start`        | Serve the production build                    |
+| `pnpm typecheck`    | Generate route types + `tsc --noEmit`         |
+| `pnpm lint`         | Biome lint                                    |
+| `pnpm format`       | Biome format                                  |
+| `pnpm db:generate`  | Generate a new migration from schema diff     |
+| `pnpm db:migrate`   | Apply pending migrations                      |
+| `pnpm db:push`      | Push schema without writing a migration       |
+| `pnpm db:studio`    | Open Drizzle Studio                           |
+| `pnpm test:e2e`     | Run Playwright end-to-end tests               |
+
+## Project structure
+
+```
+app/
+  components/           # React UI (chat, sidebar, markdown, model-picker)
+  lib/
+    ai/                 # Provider registry, model catalog, tools
+    db/                 # Drizzle schema, client, migrate script
+    auth.server.ts      # better-auth instance + session helpers
+    auth-client.ts      # better-auth React client
+    chat.ts             # Message UI <-> DB conversion
+    storage.server.ts   # Pluggable file uploads (Vercel Blob / local fs)
+  routes/               # React Router v7 route modules
+  routes.ts             # Explicit route config
+  root.tsx              # HTML shell + Tailwind import
+drizzle/                # Generated SQL migrations
+tests/e2e/              # Playwright specs
+```
+
+## Deployment
+
+The app targets Vercel + Turso:
+
+1. Create a Turso database, copy its URL and auth token into Vercel env vars.
+2. Create a Vercel Blob store (optional, but recommended for image uploads in
+   production) and set `BLOB_READ_WRITE_TOKEN`.
+3. Set `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (your deployment's public URL),
+   and at least one model provider API key.
+4. Run `pnpm db:migrate` against the Turso database.
+5. Deploy.
+
+For a self-hosted setup with a writable filesystem (Fly, Railway, Docker),
+leave `BLOB_READ_WRITE_TOKEN` unset and uploads will land under `./uploads`.
+
+## License
+
+MIT.
