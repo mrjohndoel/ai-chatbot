@@ -15,6 +15,10 @@ dist/
 .react-router/
 *.tsbuildinfo
 
+# local sqlite
+*.db
+*.db-journal
+
 # misc
 .DS_Store
 *.pem
