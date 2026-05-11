@@ -19,6 +19,9 @@ dist/
 *.db
 *.db-journal
 
+# local file uploads
+/uploads/
+
 # misc
 .DS_Store
 *.pem

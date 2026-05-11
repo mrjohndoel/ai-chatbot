@@ -17,4 +17,6 @@ export default [
   route("api/auth/*", "routes/api.auth.$.ts"),
   route("api/chat", "routes/api.chat.ts"),
   route("api/conversations/:id", "routes/api.conversations.$id.ts"),
+  route("api/upload", "routes/api.upload.ts"),
+  route("uploads/*", "routes/uploads.$.ts"),
 ] satisfies RouteConfig;

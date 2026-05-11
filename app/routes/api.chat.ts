@@ -6,7 +6,7 @@ import { isKnownModel } from "~/lib/ai/models";
 import { getModel } from "~/lib/ai/providers.server";
 import { requireUser } from "~/lib/auth.server";
 import { db } from "~/lib/db";
-import { conversation, message } from "~/lib/db/schema";
+import { attachment, conversation, message } from "~/lib/db/schema";
 
 type ChatRequestBody = {
   id: string;
@@ -71,9 +71,33 @@ export async function action({ request }: Route.ActionArgs) {
     createdAt: now,
   });
 
+  const attachments = lastMessage.experimental_attachments ?? [];
+  if (attachments.length > 0) {
+    await db.insert(attachment).values(
+      attachments.map((a) => ({
+        id: crypto.randomUUID(),
+        messageId: lastMessage.id,
+        filename: a.name ?? "unnamed",
+        mimeType: a.contentType ?? "application/octet-stream",
+        sizeBytes: 0,
+        storagePath: a.url,
+        createdAt: now,
+      })),
+    );
+  }
+
+  const origin = new URL(request.url).origin;
+  const messagesForModel = messages.map((m) => ({
+    ...m,
+    experimental_attachments: m.experimental_attachments?.map((a) => ({
+      ...a,
+      url: a.url.startsWith("/") ? `${origin}${a.url}` : a.url,
+    })),
+  }));
+
   const result = streamText({
     model: getModel(modelId),
-    messages: convertToCoreMessages(messages),
+    messages: convertToCoreMessages(messagesForModel),
     onFinish: async ({ text, response }) => {
       const assistantId = response.messages[0]?.id ?? crypto.randomUUID();
       await db.insert(message).values({
